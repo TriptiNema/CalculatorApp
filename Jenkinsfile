@@ -4,6 +4,13 @@ pipeline {
 
     stages {
 
+        stage('Maven Check') {
+            steps {
+        bat 'where mvn'
+        bat 'mvn -version'
+            }
+        }
+
         stage('Checkout') {
             steps {
                 echo 'Project Checkout'
