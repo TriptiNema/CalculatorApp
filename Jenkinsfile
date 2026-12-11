@@ -4,13 +4,6 @@ pipeline {
 
     stages {
 
-        stage('Maven Check') {
-            steps {
-        bat 'where mvn'
-        bat 'mvn -version'
-            }
-        }
-
         stage('Checkout') {
             steps {
                 echo 'Project Checkout'
@@ -25,25 +18,25 @@ pipeline {
 
         stage('Maven Version') {
             steps {
-                bat 'mvn -version'
+                bat '"C:\\Maven\\apache-maven-3.9.16-bin\\apache-maven-3.9.16\\bin\\mvn.cmd" -version'
             }
         }
 
         stage('Build') {
             steps {
-                bat 'mvn clean compile'
+                bat '"C:\\Maven\\apache-maven-3.9.16-bin\\apache-maven-3.9.16\\bin\\mvn.cmd" clean compile'
             }
         }
 
         stage('Test') {
             steps {
-                bat 'mvn test'
+                bat '"C:\\Maven\\apache-maven-3.9.16-bin\\apache-maven-3.9.16\\bin\\mvn.cmd" test'
             }
         }
 
         stage('Package') {
             steps {
-                bat 'mvn package'
+                bat '"C:\\Maven\\apache-maven-3.9.16-bin\\apache-maven-3.9.16\\bin\\mvn.cmd" package'
             }
         }
     }
